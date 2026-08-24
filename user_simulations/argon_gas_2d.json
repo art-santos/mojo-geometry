@@ -1,0 +1,12 @@
+{
+  "simulation_name": "Argon Gas 2D",
+  "dimensions": 2,
+  "time_step": 0.005,
+  "steps": 100,
+  "plugins": ["nbody", "lennard_jones", "velocity_verlet"],
+  "parameters": {
+    "epsilon": 1.0,
+    "sigma": 1.0,
+    "atom_count": 3
+  }
+}

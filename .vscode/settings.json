@@ -1,0 +1,6 @@
+{
+  "mojo.path": "${workspaceFolder}/.pixi/envs/default/bin/mojo",
+  "terminal.integrated.env.linux": {
+    "MODULAR_HOME": "${workspaceFolder}/.pixi/envs/default/share/max"
+  }
+}
