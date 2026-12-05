@@ -1,3 +1,7 @@
+from decimo.prelude import *
+from decimo.rational.rational import Frac, Rational
+
+
 struct Point(TrivialRegisterPassable):
     var x: Float64
     var y: Float64
@@ -10,6 +14,7 @@ struct Point(TrivialRegisterPassable):
         var dx: Float64 = self.x - other.x
         var dy: Float64 = self.y - other.y
         return (dx * dx + dy * dy) ** 0.5
+
 
 struct Circle(TrivialRegisterPassable):
     var center: Point
@@ -24,6 +29,7 @@ struct Circle(TrivialRegisterPassable):
 
     def circumference(self) -> Float64:
         return 2.0 * 3.141592653589793 * self.radius
+
 
 struct Rectangle(TrivialRegisterPassable):
     var top_left: Point
@@ -45,7 +51,8 @@ struct Rectangle(TrivialRegisterPassable):
     def perimeter(self) -> Float64:
         return 2.0 * (self.width() + self.height())
 
-def main():
+
+def main() raises:
     var p1: Point = Point(0.0, 0.0)
     var p2: Point = Point(3.0, 4.0)
 
@@ -59,3 +66,37 @@ def main():
     var rect: Rectangle = Rectangle(Point(0.0, 10.0), Point(5.0, 0.0))
     print("Rectangle Area:", rect.area())
     print("Rectangle Perimeter:", rect.perimeter())
+
+    print("\n--- Decimo Exact Sequence (3.7818 * 66.6...6) ---")
+    var base = BigDecimal("3.7818")
+    var multipliers = List[BigDecimal]()
+    var decimal_results = List[BigDecimal]()
+    var rational_results = List[Rational]()
+
+    var sixes = String("66.6")
+
+    var i = 1
+    while True:
+        var mult = BigDecimal(sixes)
+        # precision=0 computes the EXACT product with NO rounding
+        var prod = base.multiply(mult, precision=0)
+        var rat = Rational.from_bigdecimal(prod)
+
+        multipliers.append(mult^)
+        decimal_results.append(prod.copy())
+        rational_results.append(rat^)
+
+        # Check if the exact product is an integer (denominator == 1)
+        if rational_results[len(rational_results) - 1].denominator == BigInt(1):
+            print(
+                "Reached integer:",
+                prod,
+                "at step",
+                i,
+                "| Rational:",
+                rational_results[len(rational_results) - 1],
+            )
+            break
+
+        sixes += "6"
+        i += 1
